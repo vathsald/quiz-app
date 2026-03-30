@@ -1,7 +1,9 @@
+import random
+
 questions = [
     {"question": "What is 5*5?", "answer": "25"},
     {
-        "question": "What is the correct_answer of pi (first 2 decimals)?",
+        "question": "What is the value of pi (first 2 decimals)?",
         "answer": "3.14",
     },
     {"question": "What is the full form of WWW?", "answer": "world wide web"},
@@ -9,6 +11,7 @@ questions = [
     {"question": "What is 7*7?", "answer": "49"},
 ]
 score = 0
+question = random.shuffle(questions)
 for question in questions:
     print(question["question"])
     user_answer = input("Enter the answer:").strip().lower()
