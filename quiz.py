@@ -1,21 +1,24 @@
 import random
 
-questions = [
-    {"question": "What is 5*5?", "answer": "25"},
-    {
-        "question": "What is the value of pi (first 2 decimals)?",
-        "answer": "3.14",
-    },
-    {"question": "What is the full form of WWW?", "answer": "world wide web"},
-    {"question": "When is Independence Day celebrated?", "answer": "15 august"},
-    {"question": "What is 7*7?", "answer": "49"},
-]
+
+class Question:
+    def __init__(self, question, answer):
+        self.question = question
+        self.answer = answer
+q1 = Question("What is 5*5?", "25")
+q2 = Question("What is the value of pi (first 2 decimals)?", "3.14")
+q3 = Question("What is the full form of WWW?","world wide web")
+q4 = Question( "When is Independence Day celebrated?","15 august")
+q5 = Question("What is 7*7?","49")
+
+questions=[q1,q2,q3,q4,q5]
+
 score = 0
-question = random.shuffle(questions)
+random.shuffle(questions)
 for question in questions:
-    print(question["question"])
+    print(question.question)
     user_answer = input("Enter the answer:").strip().lower()
-    correct_answer = question["answer"]
+    correct_answer = question.answer
     if user_answer == correct_answer:
         score += 1
         print("Correct answer")
